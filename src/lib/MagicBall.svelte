@@ -79,7 +79,9 @@
   
   // Device motion for shake detection
   let lastAcceleration = { x: 0, y: 0, z: 0 };
-  let shakeThreshold = 15;
+  let shakeThreshold = 12; // Lowered for better iOS sensitivity
+  let motionPermissionGranted = false;
+  let needsPermission = false;
   
   function handleMotion(event) {
     if (shaking || revealing) return;
@@ -87,35 +89,46 @@
     const acceleration = event.accelerationIncludingGravity;
     if (!acceleration) return;
     
-    const deltaX = Math.abs(acceleration.x - lastAcceleration.x);
-    const deltaY = Math.abs(acceleration.y - lastAcceleration.y);
-    const deltaZ = Math.abs(acceleration.z - lastAcceleration.z);
+    const deltaX = Math.abs(acceleration.x - (lastAcceleration.x || 0));
+    const deltaY = Math.abs(acceleration.y - (lastAcceleration.y || 0));
+    const deltaZ = Math.abs(acceleration.z - (lastAcceleration.z || 0));
     
     if (deltaX + deltaY + deltaZ > shakeThreshold) {
       activateBall();
     }
     
     lastAcceleration = {
-      x: acceleration.x,
-      y: acceleration.y,
-      z: acceleration.z
+      x: acceleration.x || 0,
+      y: acceleration.y || 0,
+      z: acceleration.z || 0
     };
   }
   
   // Request permission for motion on iOS
   async function requestMotionPermission() {
     if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+      // iOS 13+ requires user gesture
+      needsPermission = true;
+    } else if (typeof window !== 'undefined') {
+      // Non-iOS devices - attach directly
+      window.addEventListener('devicemotion', handleMotion);
+      motionPermissionGranted = true;
+    }
+  }
+  
+  // Called when user taps to enable shake
+  async function enableShakeDetection() {
+    if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
       try {
         const permission = await DeviceMotionEvent.requestPermission();
         if (permission === 'granted') {
           window.addEventListener('devicemotion', handleMotion);
+          motionPermissionGranted = true;
+          needsPermission = false;
         }
       } catch (error) {
-        console.log('Motion permission denied');
+        console.log('Motion permission denied:', error);
       }
-    } else {
-      // Non-iOS devices
-      window.addEventListener('devicemotion', handleMotion);
     }
   }
   
@@ -123,13 +136,21 @@
   if (typeof window !== 'undefined') {
     requestMotionPermission();
   }
+  
+  // Combine tap and permission request
+  function handleBallTap() {
+    if (needsPermission && !motionPermissionGranted) {
+      enableShakeDetection();
+    }
+    handleTap();
+  }
 </script>
 
 <button 
   class="ball-container"
   class:shaking
   class:revealing
-  on:click={handleTap}
+  on:click={handleBallTap}
   style="transform: rotateX({$rotation.x}deg) rotateY({$rotation.y}deg) scale({$scale})"
   aria-label="Magic Eight Ball - Tap or shake to reveal answer"
 >
