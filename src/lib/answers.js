@@ -22,12 +22,53 @@ export const ANSWERS = {
     'My sources say no',
     'Outlook not so good',
     'Very doubtful'
+  ],
+  // Easter eggs - rare special answers (1% chance each)
+  easterEggs: [
+    '🎱 You found me!',
+    '✨ Magic is real',
+    '🔮 I see greatness',
+    '🎉 Today is special',
+    '🌟 Believe in yourself',
+    '💫 The universe smiles',
+    '🎯 Bulls-eye!',
+    '🚀 To the moon!'
   ]
 };
 
 let usedAnswers = [];
 
+// Daily fortune - changes once per day
+export function getDailyFortune() {
+  const today = new Date().toDateString();
+  const stored = localStorage.getItem('dailyFortune');
+  
+  if (stored) {
+    const { date, fortune } = JSON.parse(stored);
+    if (date === today) {
+      return fortune;
+    }
+  }
+  
+  // Generate new daily fortune
+  const allAnswers = [...ANSWERS.positive, ...ANSWERS.neutral, ...ANSWERS.negative];
+  const dailyFortune = allAnswers[Math.floor(Math.random() * allAnswers.length)];
+  
+  localStorage.setItem('dailyFortune', JSON.stringify({
+    date: today,
+    fortune: dailyFortune
+  }));
+  
+  return dailyFortune;
+}
+
 export function getRandomAnswer() {
+  // 2% chance for easter egg
+  if (Math.random() < 0.02) {
+    const easterEgg = ANSWERS.easterEggs[Math.floor(Math.random() * ANSWERS.easterEggs.length)];
+    return easterEgg;
+  }
+  
   const allAnswers = [...ANSWERS.positive, ...ANSWERS.neutral, ...ANSWERS.negative];
   
   // Reset if all answers have been used

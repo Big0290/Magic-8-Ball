@@ -3,11 +3,15 @@
   import MagicBall from './lib/MagicBall.svelte';
   import SoundToggle from './lib/SoundToggle.svelte';
   import InstallPrompt from './lib/InstallPrompt.svelte';
+  import DailyFortune from './lib/DailyFortune.svelte';
+  import Footer from './lib/Footer.svelte';
 </script>
 
 <Background />
+<DailyFortune />
 <SoundToggle />
 <InstallPrompt />
+<Footer />
 
 <main>
   <div class="container">

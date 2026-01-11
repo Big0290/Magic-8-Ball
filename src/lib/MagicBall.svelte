@@ -82,9 +82,15 @@
   let shakeThreshold = 12; // Lowered for better iOS sensitivity
   let motionPermissionGranted = false;
   let needsPermission = false;
+  let lastShakeTime = 0;
+  const shakeCooldown = 2000; // 2 seconds cooldown between shakes
   
   function handleMotion(event) {
     if (shaking || revealing) return;
+    
+    // Check cooldown period
+    const now = Date.now();
+    if (now - lastShakeTime < shakeCooldown) return;
     
     const acceleration = event.accelerationIncludingGravity;
     if (!acceleration) return;
@@ -94,6 +100,7 @@
     const deltaZ = Math.abs(acceleration.z - (lastAcceleration.z || 0));
     
     if (deltaX + deltaY + deltaZ > shakeThreshold) {
+      lastShakeTime = now;
       activateBall();
     }
     
@@ -160,8 +167,8 @@
     </div>
     <div class="window">
       <div class="triangle">
-        {#if answer}
-          <div class="answer" class:visible={answer}>
+      {#if answer}
+          <div class="answer" class:visible={answer} class:easter-egg={answer.includes('🎱') || answer.includes('✨') || answer.includes('🔮') || answer.includes('🎉') || answer.includes('🌟') || answer.includes('💫') || answer.includes('🎯') || answer.includes('🚀')}>
             {answer}
           </div>
         {/if}
@@ -284,6 +291,26 @@
   .answer.visible {
     opacity: 1;
     transform: translate(-50%, -50%) scale(1);
+  }
+  
+  /* Easter egg special effects */
+  .answer.easter-egg {
+    color: #fbbf24;
+    font-size: clamp(0.75rem, 2.8vw, 1rem);
+    text-shadow: 
+      0 0 15px rgba(251, 191, 36, 0.9),
+      0 0 30px rgba(251, 191, 36, 0.5),
+      0 0 45px rgba(251, 191, 36, 0.3);
+    animation: easterGlow 2s ease-in-out infinite;
+  }
+  
+  @keyframes easterGlow {
+    0%, 100% {
+      filter: brightness(1);
+    }
+    50% {
+      filter: brightness(1.3);
+    }
   }
   
   .ball-container.shaking {
