@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generate Icons</title>
+</head>
+<body>
+  <h1>Icon Generator</h1>
+  <p>Click the buttons to download app icons:</p>
+  <button onclick="generateIcon(192)">Download 192x192</button>
+  <button onclick="generateIcon(512)">Download 512x512</button>
+  <canvas id="canvas" style="border: 1px solid #ccc; margin-top: 20px;"></canvas>
+
+  <script>
+    function generateIcon(size) {
+      const canvas = document.getElementById('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      // Background
+      ctx.fillStyle = '#0f0520';
+      ctx.fillRect(0, 0, size, size);
+
+      // Ball gradient
+      const ballRadius = size * 0.35;
+      const centerX = size / 2;
+      const centerY = size / 2;
+      
+      const gradient = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, ballRadius);
+      gradient.addColorStop(0, '#1a1a2e');
+      gradient.addColorStop(1, '#0a0a0f');
+      
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, ballRadius, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Glow
+      ctx.shadowBlur = size * 0.1;
+      ctx.shadowColor = 'rgba(99, 102, 241, 0.5)';
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, ballRadius, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      // Window
+      const windowRadius = ballRadius * 0.45;
+      const windowY = centerY + ballRadius * 0.25;
+      ctx.fillStyle = 'rgba(30, 30, 60, 0.9)';
+      ctx.beginPath();
+      ctx.arc(centerX, windowY, windowRadius, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Triangle
+      const triangleSize = windowRadius * 0.8;
+      ctx.fillStyle = '#6366f1';
+      ctx.beginPath();
+      ctx.moveTo(centerX, windowY - triangleSize * 0.3);
+      ctx.lineTo(centerX - triangleSize * 0.5, windowY + triangleSize * 0.5);
+      ctx.lineTo(centerX + triangleSize * 0.5, windowY + triangleSize * 0.5);
+      ctx.closePath();
+      ctx.fill();
+
+      // Number 8
+      ctx.fillStyle = '#6366f1';
+      ctx.font = `bold ${size * 0.08}px Arial`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('8', centerX, windowY);
+
+      // Highlight
+      const highlightGradient = ctx.createRadialGradient(
+        centerX - ballRadius * 0.3, 
+        centerY - ballRadius * 0.3, 
+        0, 
+        centerX - ballRadius * 0.3, 
+        centerY - ballRadius * 0.3, 
+        ballRadius * 0.6
+      );
+      highlightGradient.addColorStop(0, 'rgba(255, 255, 255, 0.3)');
+      highlightGradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = highlightGradient;
+      ctx.fillRect(0, 0, size, size);
+
+      // Download
+      canvas.toBlob(blob => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `icon-${size}.png`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="512" rx="100" fill="#0f0520"/>
+  <circle cx="256" cy="256" r="180" fill="url(#grad1)"/>
+  <circle cx="256" cy="320" r="80" fill="#1a1a2e"/>
+  <path d="M 256 280 L 216 360 L 296 360 Z" fill="#6366f1"/>
+  <text x="256" y="340" font-family="Arial" font-size="24" fill="#6366f1" text-anchor="middle" font-weight="bold">8</text>
+  <circle cx="220" cy="200" r="30" fill="rgba(255,255,255,0.3)" filter="blur(15px)"/>
+  <defs>
+    <radialGradient id="grad1">
+      <stop offset="0%" style="stop-color:#1a1a2e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0a0a0f;stop-opacity:1" />
+    </radialGradient>
+  </defs>
+</svg>

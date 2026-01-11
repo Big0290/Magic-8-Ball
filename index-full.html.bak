@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    
+    <!-- Primary Meta Tags -->
+    <title>Magic Eight Ball - Ask Your Fortune</title>
+    <meta name="title" content="Magic Eight Ball - Ask Your Fortune" />
+    <meta name="description" content="A mystical fortune-telling experience. Tap or shake your device to reveal your destiny." />
+    
+    <!-- Mobile Viewport -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#0f0520" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f0520" />
+    
+    <!-- iOS Safari -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Magic 8 Ball" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="512x512" href="/icon-512.png" />
+    
+    <!-- Startup Images for iOS -->
+    <link rel="apple-touch-startup-image" href="/icon-512.png" />
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="shortcut icon" href="/icon-192.png" />
+    
+    <!-- Microsoft -->
+    <meta name="msapplication-TileColor" content="#0f0520" />
+    <meta name="msapplication-tap-highlight" content="no" />
+    
+    <!-- Prevent auto-zoom on input focus (mobile) -->
+    <meta name="format-detection" content="telephone=no" />
+    
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="/" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
